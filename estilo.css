@@ -58,6 +58,8 @@ h1{font-weight:750;font-size:clamp(2.125rem,4.7vw,4rem);line-height:1.04;letter-
 .intro{margin-top:.9rem;max-width:62ch;color:var(--fraca)}
 .proj{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:clamp(3rem,6vw,5rem)}
 .proj video{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:1.25rem;border:2px solid var(--linha);background:var(--papel);cursor:pointer}
+.proj figure{position:relative}
+.proj [data-parado]::after{content:"▶\FE0E  Ver o vídeo";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.8rem 1.4rem;border-radius:.75rem;background:#d92626;color:#fff;font-weight:600;white-space:nowrap;pointer-events:none}
 .proj h3{font-weight:700;font-size:clamp(1.4375rem,2.2vw,1.875rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:.9rem}
 .proj p+p{margin-top:.75rem}
 .proj .uso,.proj .feito{font-size:1rem;line-height:1.45;color:var(--fraca)}.proj .uso{margin-top:1.25rem;padding-top:1rem;border-top:2px solid var(--linha)}.proj .feito{margin-top:.35rem}
@@ -74,4 +76,5 @@ h1{font-weight:750;font-size:clamp(2.125rem,4.7vw,4rem);line-height:1.04;letter-
   .fluxo li:not(:last-child)::after{left:1.3rem;top:calc(100% + 2px);width:3px;height:.85rem;background:linear-gradient(var(--feito) 50%,var(--linha) 50%) 0 100%/100% 200%}
 }
 @media (max-width:30rem){.topo{gap:.85rem}.nome{font-size:1rem;font-stretch:100%}.topo nav{gap:.85rem}.acoes button{width:100%}.fluxo li{grid-template-columns:7.5rem 1fr;padding-inline:.8rem}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+/* Movimento reduzido: some o deslocamento, ficam as trocas suaves de cor e opacidade. */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fontes li{transform:none}.fluxo li:not(:last-child)::after{transition:none}}

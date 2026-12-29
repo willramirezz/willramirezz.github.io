@@ -16,7 +16,7 @@ const VERSOES = [
   ['Post', 'Goleiro novo na cidade. Ele chega na semana em que todo mundo só fala de pênalti.', 'Rádio Exemplo'],
 ];
 const passos = [...$('fluxo').children], fontes = [...$('fontes').children].map((li) => [li, li.querySelector('small').textContent]);
-const espera = (ms) => new Promise((r) => setTimeout(r, calmo ? 0 : ms));
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const marcar = (n) => passos.forEach((p, i) => { p.className = (p.matches('.pessoa') ? 'pessoa ' : '') + (i < n ? 'feito' : i === n ? 'roda' : ''); });
 const mostrar = (titulo, texto, fonte = '') => { $('r-titulo').textContent = titulo; $('r-texto').textContent = texto; $('r-fonte').textContent = fonte; };
 let versao = 0;
@@ -57,20 +57,19 @@ $('acoes').onclick = async (e) => {
   $('denovo').focus({ preventScroll: true });
 };
 $('denovo').onclick = rodar;
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(rodar, calmo ? 0 : 4000); } }, { threshold: .15 }).observe($('quadro'));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(rodar, 4000); } }, { threshold: .15 }).observe($('quadro'));
 
-// Vídeos: tocam só na tela; clique pausa. Com movimento reduzido, ficam parados, com os controles à mostra.
-const videos = document.querySelectorAll('video');
-if (calmo) videos.forEach((v) => { v.controls = true; });
-else {
-  const olho = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
-    if (!isIntersecting) v.pause(); else if (!v.dataset.parado) v.play().catch(() => { v.controls = true; });
-  }), { threshold: .35 });
-  videos.forEach((v) => {
-    v.tabIndex = 0;
-    const alternar = () => { if (v.paused) { delete v.dataset.parado; v.play(); } else { v.dataset.parado = 1; v.pause(); } };
-    v.onclick = alternar;
-    v.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alternar(); } };
-    olho.observe(v);
-  });
-}
+// Vídeos: tocam só na tela; clique pausa. Com movimento reduzido, ou se o Safari barrar (Pouca Energia), esperam o clique.
+const olho = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+  if (!isIntersecting) v.pause(); else if (!('parado' in v.parentNode.dataset)) tocar(v);
+}), { threshold: .35 });
+const tocar = (v) => v.play().catch((e) => { if (e.name === 'NotAllowedError') v.parentNode.dataset.parado = ''; });
+document.querySelectorAll('video').forEach((v) => {
+  const quadro = v.parentNode;
+  v.tabIndex = 0;
+  if (calmo) quadro.dataset.parado = '';
+  const alternar = () => { if (v.paused) { delete quadro.dataset.parado; tocar(v); } else { quadro.dataset.parado = ''; v.pause(); } };
+  v.onclick = alternar;
+  v.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alternar(); } };
+  olho.observe(v);
+});
