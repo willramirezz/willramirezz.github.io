@@ -1,8 +1,8 @@
-/* Azul é o que a máquina faz; âmbar é onde uma pessoa decide; verde é o que terminou. */
+/* Preto (branco no tema escuro) é o que a máquina faz; vermelho é onde uma pessoa decide. */
 @font-face{font-family:Archivo;src:url(fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fontes/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{color-scheme:light;--fundo:#edf1f8;--papel:#fff;--tinta:#14213d;--fraca:#4d5a78;--linha:#cbd4e6;--maquina:#2f4fd8;--maq-claro:#dfe6ff;--pessoa:#ffb938;--pes-claro:#fff0d1;--pes-tinta:#5c3b00;--feito:#14805a;--ponto:#d3dbeb}
-[data-tema=escuro]{color-scheme:dark;--fundo:#0f182c;--papel:#18233e;--tinta:#e8edfa;--fraca:#a9b5d1;--linha:#33426a;--maquina:#93a9ff;--maq-claro:#24346a;--pes-claro:#43351a;--pes-tinta:#ffd48a;--feito:#5fd3a1;--ponto:#202d4d}
+:root{color-scheme:light;--fundo:#f4f4f4;--papel:#fff;--tinta:#0d0d0d;--fraca:#575757;--linha:#d2d2d2;--maquina:#0d0d0d;--maq-claro:#ebebeb;--pessoa:#d92626;--pes-claro:#fde9e9;--pes-tinta:#9a1616;--feito:#0d0d0d;--ponto:#dcdcdc}
+[data-tema=escuro]{color-scheme:dark;--fundo:#0d0d0d;--papel:#171717;--tinta:#f5f5f5;--fraca:#b3b3b3;--linha:#3a3a3a;--maquina:#f5f5f5;--maq-claro:#2b2b2b;--pes-claro:#3d1414;--pes-tinta:#ffb0b0;--feito:#f5f5f5;--ponto:#262626}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.125rem/1.6 Atkinson,system-ui,sans-serif}
@@ -31,7 +31,7 @@ h1{font-weight:750;font-size:clamp(2.125rem,4.7vw,4rem);line-height:1.04;letter-
 .fluxo span{font-size:.9375rem;color:var(--fraca)}
 .fluxo b{display:flex;align-items:center;gap:.6rem;font-size:1.0625rem}
 .fluxo b::before{content:"";flex:none;width:.75rem;height:.75rem;border-radius:50%;background:var(--linha);transition:background-color .3s}
-.fluxo .pessoa b::before{border-radius:2px;transform:rotate(45deg)}
+.fluxo .pessoa b::before{background:var(--pessoa);border-radius:2px;transform:rotate(45deg)}
 .fluxo li:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 2px);top:1.6rem;width:2.25rem;height:3px;background:linear-gradient(90deg,var(--feito) 50%,var(--linha) 50%) 100% 0/200% 100%;transition:background-position .5s}
 .fluxo .feito::after{background-position:0 0!important}
 .fluxo .roda{border-color:var(--maquina);background:var(--maq-claro)}.fluxo .roda b::before{background:var(--maquina)}
@@ -48,7 +48,7 @@ h1{font-weight:750;font-size:clamp(2.125rem,4.7vw,4rem);line-height:1.04;letter-
 #r-texto{font-size:1.1875rem;line-height:1.5;white-space:pre-line;max-width:52ch}
 #r-fonte{font-size:.9375rem;color:var(--fraca);margin-top:.6rem}
 .acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:1.1rem}
-.acoes .sim{background:var(--pessoa);border-color:var(--pessoa);color:#2b1c00}.acoes .sim:hover{background:#ffa90f;border-color:#ffa90f}
+.acoes .sim{background:var(--pessoa);border-color:var(--pessoa);color:#fff}.acoes .sim:hover{background:#b81d1d;border-color:#b81d1d}
 #rascunho #denovo{margin-top:auto}
 #r-fonte{margin-bottom:1.1rem}
 .nota{font-size:.9375rem;color:var(--fraca);margin-top:.9rem}
