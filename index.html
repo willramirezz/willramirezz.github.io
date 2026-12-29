@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Ramirez, automação com IA</title>
+<meta name="description" content="Fluxos no n8n, atendimento com IA no WhatsApp e sistemas web, com vídeos curtos de cada projeto.">
+<meta property="og:title" content="William Ramirez, automação com IA">
+<meta property="og:description" content="Fluxos no n8n, atendimento com IA no WhatsApp e sistemas web, com vídeos curtos de cada projeto.">
+<meta property="og:image" content="https://willramirezz.github.io/midia/tendencias.jpg">
+<meta name="theme-color" content="#edf1f8">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.tema=(()=>{try{return localStorage.tema}catch{}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#projetos">Pular para os projetos</a>
+<header class="topo larg">
+  <a class="nome" href="#inicio">William Ramirez</a>
+  <nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a></nav>
+  <button type="button" id="tema" aria-label="Usar tema escuro"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</header>
+
+<main id="inicio">
+<section class="abre larg">
+  <h1>Automações com IA que economizam seu tempo e pedem sua aprovação</h1>
+  <p>Monto fluxos no n8n, atendimento com IA no WhatsApp e sistemas web. Teste o fluxo abaixo: ele só termina quando você decidir.</p>
+</section>
+
+<section class="demo larg" aria-label="Demonstração interativa">
+  <div class="quadro" id="quadro">
+    <ol class="fluxo" id="fluxo">
+      <li><b>Coleta</b><span>Lê as fontes do dia</span></li>
+      <li><b>Filtro</b><span>Tira repetidos e fora do tema</span></li>
+      <li><b>Rascunho</b><span>A IA escreve o post</span></li>
+      <li class="pessoa"><b>Aprovação</b><span>Espera por você</span></li>
+      <li><b>Saída</b><span>Libera o texto e registra</span></li>
+    </ol>
+    <div class="mesa">
+      <div class="fontes">
+        <h2>Assuntos de hoje</h2>
+        <ul id="fontes">
+          <li>Final do regional vai para os pênaltis<small>Portal Exemplo</small></li>
+          <li data-fora="repetido">Regional é decidido nos pênaltis<small>Jornal Exemplo</small></li>
+          <li>Time da cidade apresenta novo goleiro<small>Rádio Exemplo</small></li>
+          <li data-fora="fora do tema">Previsão de chuva para o feriado<small>Portal Exemplo</small></li>
+        </ul>
+      </div>
+      <div class="rascunho" id="rascunho" aria-live="polite">
+        <h2 id="r-titulo">Rascunho</h2>
+        <p id="r-texto">O texto aparece aqui quando a IA terminar.</p>
+        <p id="r-fonte"></p>
+        <div class="acoes" id="acoes" hidden>
+          <button type="button" class="sim" data-a="sim">Aprovar</button>
+          <button type="button" data-a="outra">Pedir outra versão</button>
+          <button type="button" data-a="nao">Descartar</button>
+        </div>
+        <button type="button" id="denovo" hidden>Rodar de novo</button>
+      </div>
+    </div>
+  </div>
+  <p class="nota">Simulação no navegador, com notícias e textos inventados. Nos projetos abaixo, os fluxos rodam no n8n.</p>
+</section>
+
+<section id="projetos" class="larg">
+  <h2 class="tit">Projetos</h2>
+  <p class="intro">Os vídeos usam dados fictícios. Os fluxos do n8n aparecem redesenhados, com os passos resumidos; as telas dos sistemas são gravações de verdade.</p>
+
+  <article class="proj">
+    <figure><video src="midia/tendencias.mp4" poster="midia/tendencias.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Fluxo lê notícias, tira as repetidas, escreve um relatório com fontes e entrega à equipe"></video></figure>
+    <div>
+      <h3>Monitor de tendências e concorrentes</h3>
+      <p>Todo dia, às 8h, o fluxo lê notícias e páginas públicas, tira o que já saiu e escreve um relatório curto no Slack. Vinte minutos depois, outro fluxo usa esse relatório para propor o post do dia. Quem publica é uma pessoa.</p>
+      <p>A IA cita as fontes por número e é o código que coloca o link, então ela não tem como inventar um endereço. Se uma página sai do ar, o fluxo segue com as outras.</p>
+      <p class="uso"><b>Situação</b> Roda todo dia no meu próprio negócio.</p>
+      <p class="feito"><b>Feito com</b> n8n, RSS, Gemini, Claude e Slack</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <figure><video src="midia/whatsapp.mp4" poster="midia/whatsapp.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Conversa no WhatsApp em que o robô marca um horário e depois chama uma pessoa"></video></figure>
+    <div>
+      <h3>Atendimento com IA no WhatsApp</h3>
+      <p>O robô lê o histórico e a agenda antes de responder, tira dúvidas e marca o horário na conversa. Um agente cuida da agenda, outro dos serviços e outro do retorno de quem sumiu.</p>
+      <p>Quando a pessoa pede um atendente, ou o robô não sabe, ele para de responder e entrega à equipe um resumo da conversa.</p>
+      <p class="uso"><b>Situação</b> No ar, ligado ao CRM que aparece mais abaixo.</p>
+      <p class="feito"><b>Feito com</b> n8n, LangChain, Claude, WhatsApp e PostgreSQL</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <figure><video src="midia/equipe.mp4" poster="midia/equipe.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Pergunta no Slack que o agente gerente responde depois de consultar dois especialistas"></video></figure>
+    <div>
+      <h3>Equipe de agentes no Slack</h3>
+      <p>Cada canal tem o seu agente: vendas, agenda, suporte, finanças, marketing e outros. O gerente recebe a pergunta, consulta os colegas e devolve uma resposta só.</p>
+      <p>Eles leem imagem, PDF e texto anexados, e lembram as últimas conversas de cada canal.</p>
+      <p class="uso"><b>Situação</b> Em uso no meu negócio, em onze canais.</p>
+      <p class="feito"><b>Feito com</b> n8n, LangChain, Claude, Slack e PostgreSQL</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <figure><video src="midia/athanor.mp4" poster="midia/athanor.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Telas do Athanor: agenda da semana, conversas do WhatsApp e funil"></video></figure>
+    <div>
+      <h3>Athanor, CRM para clínicas</h3>
+      <p>Agenda, conversas do WhatsApp, funil e financeiro no mesmo sistema. A recepção vê o que o robô marcou e assume a conversa com um clique.</p>
+      <p>Cada empresa só enxerga os próprios dados. O cadastro e a escolha do plano são feitos dentro do sistema.</p>
+      <p class="uso"><b>Situação</b> No ar, com teste grátis. A clínica do vídeo é fictícia.</p>
+      <p class="feito"><b>Feito com</b> React, TypeScript, Node, Supabase e Docker</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <figure><video src="midia/central.mp4" poster="midia/central.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Site da Central da Magia: escolha da terapia, do terapeuta e do horário"></video></figure>
+    <div>
+      <h3>Central da Magia, terapias com hora marcada</h3>
+      <p>A pessoa procura uma terapia, escolhe o terapeuta e reserva o horário, online ou presencial. Um guia com IA ajuda quem não sabe por onde começar.</p>
+      <p>O terapeuta define os horários em que atende, e o site só mostra o que está livre.</p>
+      <p class="uso"><b>Situação</b> Site no ar, com perfis de demonstração. O pagamento ainda está em modo de teste.</p>
+      <p class="feito"><b>Feito com</b> React, TypeScript, PocketBase, n8n e Gemini</p>
+    </div>
+  </article>
+
+  <div class="mais">
+    <h3>Fluxos menores, também no n8n</h3>
+    <ul>
+      <li><b>Nota fiscal com aprovação.</b> O rascunho chega no Slack com os botões "Aprovar e lançar" e "Recusar". Sem resposta em 7 dias, nada é lançado. Está em ambiente de teste.</li>
+      <li><b>Chamados no Jira.</b> O problema contado no WhatsApp vira chamado, e um agente analisa e define a prioridade.</li>
+      <li><b>Vigia dos sistemas.</b> A cada 10 minutos o fluxo testa os endereços e avisa a equipe depois de duas falhas seguidas. Não usa IA.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sobre" class="larg">
+  <h2 class="tit">Sobre</h2>
+  <div>
+    <p>Trabalho com TI há mais de 7 anos, em suporte, infraestrutura, cibersegurança e gestão. Já coordenei a operação de um centro de segurança que funciona 24 horas. Hoje crio automações e sistemas com IA para pequenas e médias empresas.</p>
+    <p>Programo com apoio de IA (Claude Code): eu defino o que o sistema faz, testo e cuido do servidor. Atendo em português, inglês e espanhol.</p>
+    <p>O código destes projetos é privado. Se quiser ver algum funcionando, peça pela plataforma em que você recebeu este link.</p>
+  </div>
+</section>
+</main>
+<script src="pagina.js"></script>
+</body>
+</html>
